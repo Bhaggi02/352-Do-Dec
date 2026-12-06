@@ -1,0 +1,11 @@
+
+pwd : print working directory
+ls : list the directory
+ls -la: list the file with full details 
+mkdir : make the directory 
+cp file1 file 2 :copy file 1 and file 2
+mv move the file1  the file or rename it 
+for i in {1..200}; do mkdir folder $i; done  -> Create 200 folders in 1 secondfor i in {1..200}; do mkdir folder$i; done  -> Create 200 folders in 1 second
+ls | grep folder  search for specific name 
+rm -rf folder*  : delete all folders taht start with folder
+
