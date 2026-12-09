@@ -1,0 +1,26 @@
+Topics & Concepts Covered in Class 1:
+
+1. Cloud vs. On-Premises Infrastructure:
+   - On-Premises: Self-managed physical servers/data centers; requires upfront hardware purchase, cooling, power backup, and maintenance; accessible externally only via VPN using private IP ranges (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16).
+   - Cloud: Virtual servers rented over the internet (AWS, Azure, GCP) where hardware and maintenance are managed by the cloud provider; pay-as-you-go model.
+
+2. Cloud Service Models (IaaS, PaaS, SaaS):
+   - IaaS (Infrastructure as a Service): Provider gives hardware/compute only; user manages OS and application (e.g., AWS EC2).
+   - PaaS (Platform as a Service): Provider manages hardware and OS; user builds and deploys applications.
+   - SaaS (Software as a Service): Ready-to-use software managed completely by the provider (e.g., Gmail, Office 365).
+
+3. AWS Console Basics & Global Infrastructure:
+   - Always verify two things after login: Active AWS Account and selected Region (e.g., us-east-1 N. Virginia).
+   - AWS provides 200+ services; available services can vary slightly by Region and compliance policies.
+
+4. AWS Landing Zone, Control Tower & SCP:
+   - Landing Zone: Pre-configured, secure multi-account AWS environment structure for teams/projects (networking, security, logging).
+   - Control Tower: Service that automates setting up and governing a Landing Zone using Guardrails (not included in Free Tier—do not enable on personal practice accounts).
+   - SCP (Service Control Policy): Central governance policies enforced across multiple AWS accounts to restrict or allow permissions.
+
+5. EC2 Pricing Models & Cloud Cost Insights:
+   - On-Demand: Pay per hour/second with no upfront commitment; best for short-term/unpredictable workloads.
+   - Reserved Instances: 1-year or 3-year commitment (All Upfront, Partial Upfront, No Upfront) offering up to ~70% discount for steady 24/7 production workloads.
+   - Spot Instances: Unused EC2 capacity at up to ~90% discount; AWS can reclaim with a 2-minute interruption notice; ideal for testing/stateless tasks.
+   - Cost Breakdown: Compute (EC2) typically accounts for the largest
+
