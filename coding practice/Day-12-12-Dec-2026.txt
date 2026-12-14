@@ -1,0 +1,44 @@
+====================================================================
+KUBERNETES CLASS 1 - MY UNDERSTANDING & LAST-MINUTE REVISION
+Date: 12-Dec-2026
+====================================================================
+
+1. THE BIG PICTURE (WHAT I ACTUALLY LEARNED)
+--------------------------------------------------------------------
+- Docker vs K8s: Docker builds and runs containers on one machine. K8s manages, scales, and auto-heals containers across multiple EC2 servers.
+- Golden Rule #1: K8s NEVER manages containers directly; it always wraps them inside a Pod.
+- Golden Rule #2: Every component only talks to the API Server—never directly to each other.
+- Golden Rule #3: Containers never get an IP address; the Pod gets the IP address.
+
+2. QUICK INTERVIEW ANALOGIES (EASY TO REMEMBER)
+--------------------------------------------------------------------
+- kube-apiserver  = Hotel Receptionist (Handles entry, auth, and all communication).
+- etcd            = Hostel Register / Brain (Knows exact count of running Pods).
+- Controller Mgr  = Operations Manager (Matches Current State = Desired State).
+- kube-scheduler  = Client / Seat Assigner (Picks which EC2 Worker Node gets the Pod).
+- Cloud Ctrl Mgr  = Foreign Minister (Talks to AWS for ELB/S3; not used on-prem).
+- kubelet         = Node Messenger (Reports Pod health back to API Server).
+- kube-proxy      = Network Traffic Cop (Handles internal/external Pod networking).
+- CRI (containerd)= HR / Recruiter (Pulls image from ECR/Docker Hub & starts container).
+
+3. HOW A POD ACTUALLY STARTS (5-STEP MEMORY CHAIN)
+--------------------------------------------------------------------
+User (kubectl) -> API Server -> etcd updates -> Controller creates Pod (Pending) -> Scheduler picks EC2 Node -> kubelet tells containerd to pull image & run.
+
+4. NAMESPACES & SERVICES (QUICK REVISION)
+--------------------------------------------------------------------
+- Namespaces = Office Cabins (Isolates teams + sets CPU/RAM limits).
+  * 4 Defaults: default, kube-system, kube-public, kube-node-lease (node heartbeat).
+- Why Services? Pods die and get new IPs. Services give a permanent IP/DNS.
+  * ClusterIP    = Internal intercom (Pod-to-Pod inside cluster).
+  * NodePort     = External testing via Node IP + Port (Range: 30000 - 32767).
+  * LoadBalancer = Production traffic via AWS ELB.
+  * Headless     = clusterIP: None (Used for Databases / StatefulSets).
+
+5. REAL-WORLD AWS EKS INTERVIEW & COST-SAVING POINT
+--------------------------------------------------------------------
+- New K8s version comes every ~4 months.
+- AWS EKS Standard Support = 14 months (~$0.10/hr).
+- AWS EKS Extended Support = Next 12 months at 6x higher cost (~$0.60/hr).
+- After 26 months = AWS force-upgrades the cluster.
+- Takeaway: Always upgrade EKS within 14 months to save huge company costs.
