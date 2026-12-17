@@ -1,0 +1,14 @@
+ Kubernetes Class 1 - Container Orchestration & Architecture
+
+2 Hrs Seeing lecture 
+1 hrs Practice 
+
+Daily Log & Tasks Completed:
+- Attended and reviewed Kubernetes Class 1 (PathNex DevOps Course).
+- Understood why Kubernetes is needed over standalone Docker for scaling, networking, and auto-recovery.
+- Studied Control Plane components (API Server, etcd, Controller Manager, Scheduler, Cloud Controller Manager).
+- Studied Worker Node components (kubelet, kube-proxy, Container Runtime / containerd).
+- Learned about Pods, Namespaces, Services (ClusterIP, NodePort, LoadBalancer), and AWS EKS support lifecycle.
+- Documented detailed technical notes and student takeaways in the coding practice folder.
+
+
