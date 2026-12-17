@@ -1,0 +1,50 @@
+AWS Class 2 Practice Notes (08-Dec-2026)
+
+1. AWS CLI Setup and Commands
+aws configure
+Used to login to AWS from terminal by entering Access Key ID, Secret Access Key, region (ap-south-1), and output format (json) 
+
+aws s3 ls
+Used to check and list all S3 buckets in my AWS account from CLI 
+
+2. IAM (Identity and Access Management)
+IAM User: Created for individual login access 
+IAM Group: Created a group (like Developers) and attached policy once so all users inside get the same access 
+IAM Policy: JSON permission file with 5 main parts: Version, Statement, Effect (Allow or Deny), Action, and Resource  Note: Deny always overrides Allow
+IAM Role: Temporary permission given to an AWS service (like EC2 or Lambda) so it can talk to another service without using passwords 
+ARN: Unique ID path for every AWS resource 
+
+3. VPC and Networking
+VPC Limits: Maximum 5 VPCs per region and 200 subnets per VPC 
+Public Subnet: Connected to Internet Gateway (0.0.0.0/0), servers get Public IP and internet access 
+Private Subnet: Used for backend servers and databases, no direct internet access from outside
+NAT Gateway: Placed in Public Subnet so Private Subnet servers can download updates from internet safely 
+Security Group: Instance-level firewall, stateful (return traffic auto-allowed), Allow rules only 
+NACL: Subnet-level firewall, stateless (need separate inbound and outbound rules), both Allow and Deny rules (lowest rule number wins) 
+
+4. S3 and Session Manager
+S3 Bucket: Storage for files, bucket name must be globally unique Turned off Block All Public Access to test static website hosting and enabled Versioning to track file changes 
+Session Manager: Connected to EC2 directly from browser without needing .pem key file, Public IP, or opening Port 22 (SSH)
+
+5. Route 53, CloudTrail, and CloudWatch
+1)Route 53 (Port 53): AWS DNS service .
+DNS Records: A (IPv4), AAAA (IPv6), CNAME (domain to domain), MX (email), TXT (verification), NS, SOA 
+Routing Policies: Simple, Weighted (70/30 traffic split), Latency (fastest server), Failover (backup server), Geolocation (country based) 
+2)CloudTrail: Tracks who did what and when in the AWS account (API logs, global events show in us-east-1) .
+3)CloudWatch: Monitors CPU, memory, logs, and sends alarms if limit (like 70 percent CPU) crosses 
+
+script 
+version
+statement[
+{ 
+effect 
+action
+resource
+{
+effect 
+action
+resource
+{
+}
+} 
+]
