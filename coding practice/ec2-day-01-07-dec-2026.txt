@@ -1,0 +1,5 @@
+Day 1 Complete Work Summary:
+1. Launched AWS EC2 Linux Instance & configured SSH Security Group
+2. Generated SSH Key (ed25519) and connected EC2 with GitHub
+3. Practiced Linux CLI commands: pwd, ls, ls -l, ls -la, mkdir, cd, cp, mv, grep, loops, rm -rf
+4. Practiced Git workflow: init, status, add, commit, branch, checkout, push, pull
