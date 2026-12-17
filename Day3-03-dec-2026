@@ -1,0 +1,25 @@
+
+
+Hi, working on Linux Basic Commands
+
+Welcome to Pathnex Channel
+Starting With basic commads
+Toady we  will see :
+
+pwd
+ls -la
+cd
+cd ..
+mkdir
+cp
+mv
+rm to remove directory or the file
+
+cat command to display full file command
+ now i will practice
+
+  1.head -5 file.txt
+   2.tail -5 file.txt
+
+    will also see ls -la | grep backup.txt
+
