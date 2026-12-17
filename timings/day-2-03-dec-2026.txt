@@ -1,0 +1,15 @@
+ 
+
+2hrs Live Video 
+2 hrs practice 
+1 hrs Revision 
+
+
+ Linux Roadmap 2026 - Class 2 (03-Dec-2026) Important Timestamps:
+04:01 - Basic Commands Recap (ls, cd, pwd, mkdir, cp, mv, rm, cat)
+06:38 - Vim Text Editor (i, Esc, dd, :wq, :q!)
+11:09 - head and tail commands
+16:00 - Hard Links vs Soft Links (ln, ln -s) & Inodes
+34:15 - find command (search by name & type)
+55:53 - File Permissions (ls -la, r=4, w=2, x=1, chmod, umask 0022)
+1:37:45 - uptime & load average
