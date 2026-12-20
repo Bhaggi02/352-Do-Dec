@@ -1,0 +1,79 @@
+
+1. USER MANAGEMENT & SUDO PERMISSIONS
+- Understanding su vs sudo:
+  . Tried running 'useradd pathnex' directly as a normal user and got a 
+    "Permission denied" error.
+  . Learned that 'sudo' gives temporary admin (root) power for a single command, 
+    whereas 'su' switches the user completely.
+
+- Practice Commands Executed:
+  . sudo useradd pathnex              -> Created a new user named 'pathnex'
+  . sudo passwd pathnex               -> Set an 8-character password for the user
+  . sudo usermod -aG wheel pathnex    -> Added 'pathnex' to the 'wheel' admin group 
+                                         (in Ubuntu, this group is called 'sudo').
+                                         Note: Had to logout and login again for 
+                                         sudo permissions to reflect!
+  . who                               -> Checked who else is logged into the server 
+                                         along with their IP addresses.
+
+
+2. SSH PASSWORD LOGIN & NETWORK TROUBLESHOOTING
+- Enabling Password Login for the New User:
+  . By default, AWS EC2 only allows login via .pem key, so SSH failed when 
+    trying to login with just username and password.
+  . Step 1: Opened '/etc/ssh/sshd_config' using sudo and changed 
+            'PasswordAuthentication no' to 'PasswordAuthentication yes'.
+  . Step 2: Verified syntax before restarting using: sudo sshd -t
+  . Step 3: Checked status and restarted SSH:
+            sudo systemctl status sshd
+            sudo systemctl restart sshd
+  . Result: Successfully logged in using 'ssh pathnex@<Public-IP>' with password.
+
+- Troubleshooting Errors Faced During Practice:
+  . "Connection Timed Out" -> Happened when my broadband IP changed and AWS 
+    Security Group blocked Port 22. Fixed by updating Inbound Rules to 'My IP'.
+  . "Permission Denied" -> Server is reachable, but password auth was disabled 
+    or password was mistyped.
+
+- Public vs Private IP Check:
+  . Running 'ip a' shows the Private IP (e.g., 192.168.1.9 or 172.31.x.x).
+  . To check my actual Public IP from the terminal, I ran:
+    curl -4 ifconfig.me
+
+
+3. FILE ARCHIVING & COMPRESSION (TAR)
+- Real-World Scenario:
+  . Servers often run out of disk space due to huge log files in '/var/log'. 
+    Compressing old logs saves massive storage.
+
+- Practice Steps Executed:
+  . df -h  -> Checked disk usage before creating files.
+  . Created a real 4GB dummy file filled with zeros using 'dd':
+    dd if=/dev/zero of=realfile bs=1M count=4096 status=progress
+  . Verified disk space jumped by 4GB using 'df -h'.
+  . Compressed the 4GB file using tar:
+    tar -czvf compressed.tar.gz realfile
+    (c = create, z = gzip compress, v = verbose output, f = filename)
+  . Checked size using 'ls -lh' -> The 4GB file shrank down to just a few MBs!
+  . To extract it back later:
+    tar -xzvf compressed.tar.gz       (x = extract)
+
+
+4. PROCESS MANAGEMENT & INTERVIEW QUESTIONS
+
+- Live Monitoring & System Load:
+  . top             -> Checked live CPU & RAM usage.
+  . uptime    -> Checked how long the system has been up.
+  . Interview Concept (Load Average): Shows average CPU/system load over the 
+    last 1 minute, 5 minutes, and 15 minutes. (Noticed load spiking when camera 
+    and screen share were active, and dropping once closed).
+
+- Finding & Killing Stuck Processes:
+  . ps aux | grep code     -> Listed all running processes and filtered 
+                                         for VS Code to find its Process ID (PID).
+                                         (Note: 1 line in output is always the grep 
+                                         command itself).
+  . kill -9 <PID>         -> Forcefully killed a stuck process using 
+                                         its PID (Interview Q: -9 means force kill).
+  . pkill code       -> Killed all processes matching the name 
+                                         'code' directly without needing the PID.
