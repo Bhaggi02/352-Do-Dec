@@ -1,0 +1,48 @@
+
+ Git hub Practice  (06-DEC-2026) 
+   
+1. CORE WORKFLOW 
+   Never edit the 'main' branch directly. Always create a separate branch (copy), 
+                                        push changes, raise a Pull Request (PR) for peer review, 
+                                        merge after approval, and delete the temporary branch.
+ Always run 'git status' after every step to see what is untracked, staged, or committed.
+ Hidden '.git' folder stores all commits, logs, branches (HEAD), and configuration locally.
+
+2. KEY COMMANDS & Interview questions  COMPARISONS
+
+ git clone vs git pull:
+   git clone <url>: Downloads a repository for the first time when you have no local copy.
+   git pull: Downloads AND merges the latest remote updates into your current active branch (requires an existing local repo).
+
+git fetch vs git pull:
+  git fetch: Downloads new commits/branches from remote so you can inspect them, WITHOUT merging into your local code.
+  git pull: git fetch + git merge combined (updates your current branch immediately).
+
+ git stash (Temporary Shelf):
+   git stash: Saves uncommitted tracked changes temporarily so you can switch branches cleanly.
+   git stash list: Shows saved stashes with index IDs (stash@{0}, stash@{1}).
+   git stash show -p stash@{0}: Previews the exact code changes inside a stash.
+   git stash pop: Restores the latest stash and removes it from the stash list.
+
+git reset vs git revert (Undoing Commits):
+   git reset (Local only - rewrites history):
+   -soft HEAD~1  -> Undoes last commit, keeps changes staged.
+  mixed HEAD~1 -> Undoes last commit, keeps changes unstaged (default).
+    hard HEAD~1  -> Undoes last commit AND deletes all local changes permanently.
+  git revert <commit-id> (Shared/Pushed branches - preserves history):
+    Creates a NEW commit that reverses an earlier pushed commit safely without deleting history.
+
+ Merge vs Rebase:
+   git merge: Combines branches and creates a merge commit; preserves exact branch history (safe for shared branches).
+   git rebase: Moves your branch commits on top of the target branch for a clean linear history; generates new commit IDs (never rebase already pushed/shared commits).
+
+ Merge Conflicts:
+   Happens when two branches modify the same line in the same file.
+   Fix: Open file, choose the right code (current HEAD vs incoming), manually delete conflict markers (<<<<<<<, =======, >>>>>>>), then 'git add' and 'git commit'.
+
+ Branching & Production Terms:
+   Hotfix: Urgent fix branched directly from production/main, then merged back into both main and dev.
+   Cherry-pick ('git cherry-pick <commit-id>'): Copies one specific commit from one branch into another.
+   .gitignore: Lists sensitive or temporary files (e.g., .env, passwords, *.tfstate, .terraform/) so Git never tracks or pushes them.
+   Fork vs Clone: Fork creates your own personal copy of someone else's repo on GitHub (cloud-to-cloud, e.g., OpenTofu forked from Terraform); Clone downloads a repo to your local machine.
+
