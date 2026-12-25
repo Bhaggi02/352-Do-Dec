@@ -1,0 +1,89 @@
+
+AWS CLASS 4: BATCH, ETL, STORAGE, CDN, CI/CD & DEPLOYMENT STRATEGIES
+
+1. AWS BATCH (BATCH PROCESSING AT SCALE)
+
+- Fully managed service to run long-running, CPU/memory-intensive
+  batch jobs (spins up EC2/Fargate/EKS compute, runs job, terminates).
+- Core Components: Compute Environment, Job Queue, Job Definition.
+- AWS Batch vs. Lambda:
+  Batch : Long-running jobs (no 15-min limit), heavy CPU/GPU, uses
+            EC2 Spot instances to cut costs.
+  Lambda: Short event-driven functions (max 15 mins / 900s).
+
+
+2. AWS GLUE (SERVERLESS ETL SERVICE)
+- ETL = Extract, Transform, Load (extract raw data, clean/transform it
+  into meaningful format, load into data warehouse/lake).
+- Serverless data integration service; uses Crawlers to automatically
+  discover schemas and build the AWS Glue Data Catalog.
+- Integrates with Amazon S3 and Amazon Redshift (supports Python/Scala).
+
+
+3. STORAGE COMPARISON: EBS vs. EFS vs. S3
+- Amazon EBS (Elastic Block Store):
+  * Block storage (like an internal hard drive); attached to ONE EC2
+    instance at a time within a single Availability Zone (AZ).
+  * Use case: OS boot volumes, databases (Free Tier: up to 30 GB, min 8 GB).
+- Amazon EFS (Elastic File System):
+   Managed shared network file system (Linux); can be mounted to
+    MULTIPLE EC2 instances simultaneously across multiple AZs.
+  Auto-scales capacity; most expensive per GB among the three.
+- Amazon S3 (Simple Storage Service):
+   Global object storage (like Google Drive) using buckets.
+   Cheapest per GB; best for backups, images/videos, static websites,
+    and data lakes (connects to EC2 via IAM Roles).
+
+
+4. ELASTIC BEANSTALK & CLOUDFRONT
+AWS Elastic Beanstalk (PaaS - Platform as a Service):
+   Upload your code (Java, Python, Node.js, Docker) and AWS automatically
+    handles EC2 provisioning, load balancing, auto-scaling, and health
+    monitoring. (You pay only for underlying AWS resources).
+   IaaS vs. PaaS vs. SaaS:
+    - IaaS (EC2): You manage OS + App; AWS manages hardware.
+    - PaaS (Beanstalk): You manage Code; AWS manages OS + hardware.
+    - SaaS (Gmail/Instagram): You only use the software.
+- Amazon CloudFront (CDN - Content Delivery Network):
+ Global service that caches static/dynamic content at Edge Locations
+    close to users to reduce latency and offload traffic from origin
+    servers (S3/EC2).
+
+
+5. AWS SNOW FAMILY (OFFLINE DATA MIGRATION)
+- Physical rugged devices used to transfer massive data offline when
+  network transfer is too slow/expensive:
+   AWS Snowcone  : Small portable edge computing & transfer device.
+   AWS Snowball Edge: Medium/large storage & compute device (up to ~200 TB).
+   AWS Snowmobile: Shipping container truck for exabyte-scale (up to 100 PB).
+   Note: Snowball Edge & Snowmobile are being retired/discontinued for
+    new customers; modern alternatives include AWS DataSync (online)
+    and AWS Data Transfer Terminal (physical).
+
+
+6. AWS CI/CD DEVELOPER TOOLS & OBSERVABILITY
+- AWS CodeCommit  : Managed Git source control repository (like GitHub).
+- AWS CodeBuild   : Compiles source code (e.g., `mvn clean package`),
+                    runs tests, and outputs build artifacts (.jar, .war,
+                    .zip, Docker images).
+- AWS CodeDeploy  : Automates application deployment to EC2/ECS/Lambda
+                    with zero-downtime options.
+- AWS CodePipeline: Orchestrates end-to-end CI/CD stages (Source -> Build -> Test -> Deploy).
+- Amazon ECR      : Elastic Container Registry (stores Docker images,
+                    similar to Docker Hub).
+- AWS X-Ray       : Distributed tracing service to debug microservices,
+                    visualize request paths, and find performance bottlenecks
+                    (integrates with CloudWatch).
+
+
+7. DEPLOYMENT STRATEGIES (INTERVIEW ESSENTIALS)
+- Rolling Update: Gradually replaces old instances/pods with new ones
+  in batches (e.g., 1 by 1 or 2 by 2). Cost-effective, slower rollback.
+- Blue/Green Deployment: Maintains two identical environments—Blue
+  (old live version) and Green (new version). Traffic is switched via
+  DNS/Load Balancer after testing. Instant rollback, highest cost (2x infra).
+- Canary Deployment: Routes a small percentage of traffic (e.g., 5% ->
+  15% -> 25% -> 100%) to the new version to test stability before full
+  rollout.
+- Rollback: Reverting traffic back to the previous stable version if a
+  deployment fails.
