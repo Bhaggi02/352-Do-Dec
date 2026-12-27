@@ -1,0 +1,41 @@
+k8s class 2 notes
+
+pod basics:
+- smallest unit in k8s. we dont deploy containers directly like docker, k8s puts container inside a pod
+- mostly 1 pod = 1 container (unless sidecar/helper container needed, then they share localhost + storage)
+- every pod gets its own ip, but ip is temporary -> if pod restarts/recreated, new ip assigned
+
+2 ways to create stuff:
+1) imperative (running commands directly) - fast for testing/practice, not good for prod cuz no history
+   kubectl run nginx-pod --image=nginx
+
+2) declarative (using yaml files) - real world way, save in git and apply
+   kubectl apply -f pod.yaml
+
+yaml file structure (4 main things always needed):
+apiVersion: v1
+kind: Pod
+metadata:
+  name: my-app
+  labels:
+    env: dev
+spec:
+  containers:
+    - name: web
+      image: nginx:latest
+      ports:
+        - containerPort: 80
+
+commands we ran:
+kubectl get pods                 -> check status
+kubectl get pods -o wide         -> shows pod ip + which worker node its running on
+kubectl describe pod my-app      -> check full details + events at the bottom (best for errors)
+kubectl logs my-app              -> see app logs
+kubectl exec -it my-app -- bash  -> go inside container terminal (same as docker exec)
+kubectl delete pod my-app        -> delete pod (or kubectl delete -f pod.yaml)
+
+common errors / statuses to remember:
+- Pending = k8s created pod but cant place on node yet (maybe low ram/cpu)
+- ContainerCreating = node found, downloading image rn
+- ImagePullBackOff = image name wrong or tag missing or private repo issue
+- CrashLoopBackOff = container keeps starting and crashing -> check kubectl logs to see why
