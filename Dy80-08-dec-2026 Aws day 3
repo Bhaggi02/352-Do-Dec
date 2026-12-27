@@ -1,0 +1,50 @@
+
+AWS CLASS 3
+
+1. AUTO SCALING & LOAD BALANCING (EC2)
+ Auto Scaling Group (ASG): Automatically adds (scales out) or removes (scales in) EC2 instances based on real-time traffic demand.
+   Minimum Size : Lowest number of instances always running.
+   Desired Size : Normal target number of instances to start with.
+   Maximum Size : Upper limit of instances to prevent unexpected bills.
+    Elastic Load Balancer (ELB): Distributes incoming traffic across
+  multiple EC2 instances/AZs for high availability (e.g., Round Robin,
+  Geolocation, Latency, or Failover routing).
+
+2. AWS LAMBDA (SERVERLESS COMPUTE)
+ Runs code in response to events/triggers (e.g., S3 upload, CloudWatch alarm, API call) without provisioning or managing servers.
+ Billing: Pay only for actual execution time (minimum billed = 1 second; even 0.1s execution is billed for 1s).
+ Key Limits & Concepts
+   Default Timeout  : 3 seconds
+   Maximum Timeout  : 15 minutes (900 seconds) per execution
+   Memory Limit     : 128 MB up to 10 GB
+   Ephemeral Storage: 512 MB up to 10 GB (/tmp)
+   Cold Start       : Extra startup latency on initial invocation.
+   Stateless        : Does not retain data between executions.
+
+3. AWS SECURITY & THREAT PROTECTION SERVICES
+- AWS Shield: Protects against DDoS (Distributed Denial of Service)
+  attacks (flood of malicious traffic).
+  Shield Standard (Free, automatic) vs. Shield Advanced (Paid, 24/7 response team, protects CloudFront, Route 53, ELB).
+- AWS WAF (Web Application Firewall): Filters HTTP/HTTPS traffic using rules (IP-based, Geo-blocking countries, Rate-limiting).
+   Protects against SQL Injection (database attacks) and XSS / Cross-Site Scripting (malicious scripts in user browsers).
+- Amazon GuardDuty: Intelligent threat detection service (like a watchman). 
+Continuously monitors AWS accounts using ML to detect suspicious activity and alerts via CloudWatch (does not block).
+- Amazon Inspector: Automated vulnerability management service.
+  Continuously scans EC2 instances, container images, and Lambda
+  functions for open ports and known CVEs (Common Vulnerabilities and Exposures, e.g., CVE-2021-44228 Log4Shell) with severity ratings.
+
+4. KEY MANAGEMENT & OPERATIONS  Key Management Service): 
+Centrally creates, stores, and manages encryption keys with automatic key rotation and CloudTrail audit logs.
+   Symmetric Encryption : Same single key encrypts & decrypts (Faster;e.g., AES).
+  Asymmetric Encryption: Public key encrypts, Private key decrypts (More secure key sharing; e.g., RSA, ECC, DSA).
+- AWS Systems Manager (SSM): Central place to view and manage EC2 and on-prem nodes at scale (Patch Manager, Session Manager without SSH keys/RDP, automation).
+
+5. AWS DATABASE & MIGRATION SERVICES
+- Relational (SQL - Structured rows/columns with Primary/Shared Keys):
+   Amazon RDS: Managed SQL databases (MySQL, PostgreSQL, Oracle, SQL Server) with automated backups, Multi-AZ, and Read Replicas.
+   Amazon Aurora: AWS-built relational DB compatible with MySQL (5x faster) and PostgreSQL (2x faster); supports Aurora Serverless.
+- Non-Relational (NoSQL - Unstructured / Key-Value / JSON documents):
+   Amazon DynamoDB: Fully managed, low-latency NoSQL database supporting key-value and document models with built-in encryption at rest.
+- Data Warehouse & Migration:
+   Amazon Redshift: Managed data warehouse for complex analytical queries on massive datasets (columnar storage).
+   AWS DMS (Database Migration Service): Migrates on-prem or other cloud databases to AWS with minimal downtime.
