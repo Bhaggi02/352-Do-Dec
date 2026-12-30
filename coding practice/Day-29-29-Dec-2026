@@ -1,0 +1,56 @@
+
+SRE (Site Reliability Engineering)
+1. What is SRE? 
+ Dev vs. Ops problem: Developers want to push new code fast. Operations (Ops) wants to keep the servers stable and hate changes because changes break things.
+ SRE is the bridge: Google created SRE to solve this. Instead of doing boring manual server checks, SREs write code to automate operations.
+ Simple rule: Treat infrastructure and server problems like software problems.
+
+2. The 3 Core Pillars (SLI, SLO, SLA)
+This is the heart of SRE. Think of running a pizza delivery shop:
+• SLI (Service Level Indicator) = The Measurement
+	 What are you measuring right now?
+	 Pizza example: How many minutes did it take to deliver this pizza?
+	 Tech example: Website loading speed (latency) or uptime %.
+• SLO (Service Level Objective) = Your Internal Target
+	 The goal your team sets for itself so users stay happy.
+	 Pizza example: "We want 95% of our pizzas delivered in under 30 minutes."
+	 Tech example: "Our website should be up 99.9% of the time."
+• SLA (Service Level Agreement) = The Legal Promise
+	 A contract with the customer. If you break it, you pay a penalty or give refunds.
+	 Pizza example: "30 minutes or it’s free!"
+	 Tech example: If AWS goes down below 99.9%, they credit money back to your account.
+   
+3. Error Budget (Why 100% Uptime is Bad)
+ The trap: Trying to make a website 100% up all the time is way too expensive and stops you from ever updating the app.
+ The math: If your goal (SLO) is 99.9% uptime, that means you are allowed 0.1% downtime. That 0.1% is your Error Budget.
+ 
+ How it works:
+	 As long as you have budget left, developers can launch new features fast.
+	 If a bad update crashes the site and eats up the whole budget, all new features are frozen. Developers must stop building new stuff and only fix bugs until the site is stable again.
+
+4. Toil (The Enemy of SRE)
+
+ What is Toil? Boring, repetitive, manual work that you have to do over and over again as the system grows.
+ Examples: Manually restarting a crashed server at 2 AM, manually creating user accounts, or running the same cleanup script every day.
+ The SRE Rule: An SRE should spend less than 50% of their time on Toil. The other 50%+ must be spent automating that toil away so a human never has to do it again.
+
+5. Monitoring vs. Observability
+
+ Monitoring (Tells you WHAT is broken): Like the "Check Engine" light in a car. It tells you something is wrong (e.g., "CPU is at 99%"), usually using dashboards and alerts.
+ Observability (Tells you WHY it is broken): Looking under the hood to find the exact root cause. You use three things (The 3 Pillars of Observability):
+	1. Logs: Text records of what happened (like an error message).
+	2. Metrics: Numbers over time (like RAM usage or website traffic).
+	3. Traces: Following one user's request from start to finish to see where it got stuck.
+
+6. Blameless Postmortems (Learning from Crashes)
+
+ What happens when production crashes? Even with great SREs, things break.
+ No blaming people: If a junior engineer accidentally deletes a database, you do not fire or yell at them.
+ Fix the system, not the person: You ask, "Why did our system allow one person to delete a database with a single command?" Then you add safety locks so it can never happen again.
+
+7. Incident Management (Fighting Fires)
+
+When a major outage happens, SREs don't panic; they assign roles:
+ Incident Commander (IC): The boss during the outage. Delegates tasks and keeps everyone calm.
+ Communications Lead: Updates the customers and company managers so engineers aren't interrupted while fixing the issue.
+ Operations / Tech Lead: The hands-on engineers actually digging into the servers and fixing the bug
